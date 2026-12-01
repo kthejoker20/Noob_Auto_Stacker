@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noob Auto Stacker</title>
+<meta name="description" content="Free Windows program that turns the raw files from a ZWO Seestar smart telescope into finished pictures in one click: stacking, mosaics, Moon, Sun and planets, and a report you can tune and share.">
+<meta property="og:title" content="Noob Auto Stacker">
+<meta property="og:description" content="One click from your Seestar's raw files to a finished picture. Free for Windows.">
+<meta property="og:image" content="https://kthejoker20.github.io/Noob_Auto_Stacker/img/m33.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z' fill='%2358a6ff'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #0a0e15; --panel: #121821; --panel2: #18202b; --line: #273140; --text: #e6edf3;
+  --muted: #9aa7b5; --dim: #6e7b89; --blue: #58a6ff; --blue2: #2f81f7; --gold: #e3b341;
+  --green: #3fb950; --fb: #1877f2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
+h3 { font-size: 18px; }
+p { margin: 0 0 14px; }
+.lead { color: var(--muted); max-width: 62ch; }
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+
+/* top bar */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(10, 14, 21, .88); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+.nav .name { font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.nav .name svg { width: 22px; height: 22px; }
+.nav .links { margin-left: auto; display: flex; gap: 20px; align-items: center; font-size: 14.5px; }
+.nav .links a { color: var(--muted); }
+.nav .links a:hover { color: var(--text); text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9px; font-weight: 600;
+  border: 1px solid var(--line); color: var(--text); background: var(--panel2); }
+.btn:hover { text-decoration: none; border-color: var(--dim); }
+.btn.primary { background: var(--blue2); border-color: var(--blue2); color: #fff; }
+.btn.primary:hover { background: #4a94ff; border-color: #4a94ff; }
+.btn.small { padding: 7px 14px; font-size: 14px; }
+.nav .links a.btn.primary { color: #fff; }
+
+/* hero */
+.hero { padding: 28px 0 72px; border-top: 0;
+  background: radial-gradient(900px 480px at 78% 20%, rgba(47, 129, 247, .16), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; }
+.hero .wrap > div:not(.tip) { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+.hero .wrap > .shot { grid-column: 2; grid-row: 2; align-self: start; }
+.hero .wrap { row-gap: 18px; }
+.eyebrow { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 54px); letter-spacing: -.01em; margin-bottom: 18px; }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero .lead { font-size: 18.5px; margin-bottom: 26px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ver { color: var(--dim); font-size: 14px; margin-top: 14px; }
+/* the free-forever / tip card */
+.tip { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; padding: 16px 18px; max-width: 560px;
+  grid-column: 2; grid-row: 1; justify-self: end; align-self: end;
+  border-radius: 14px; border: 1px solid rgba(227, 179, 65, 0.35);
+  background: linear-gradient(135deg, rgba(227, 179, 65, 0.12), rgba(227, 179, 65, 0.03)); }
+.tip-ico { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  font-size: 26px; background: rgba(227, 179, 65, 0.16); }
+.tip-text { flex: 1 1 auto; min-width: 0; }
+.tip-text b { display: block; color: var(--text); font-size: 16px; margin-bottom: 2px; }
+.tip-text span { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.btn.tipbtn { grid-column: 2; justify-self: start; background: var(--gold); border-color: var(--gold); color: #1a1405; padding: 10px 20px; white-space: nowrap; }
+.btn.tipbtn:hover { background: #f0c250; border-color: #f0c250; text-decoration: none; }
+@media (max-width: 560px) { .btn.tipbtn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; } }
+.shot { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+.shot figcaption, figure figcaption { color: var(--dim); font-size: 13px; padding: 9px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+figure { margin: 0; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; counter-reset: s; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; counter-increment: s; }
+.step::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(88, 166, 255, .14); color: var(--blue); font-weight: 700; margin-bottom: 12px; }
+.step p { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.card h3 { margin-bottom: 8px; }
+.card p, .card li { color: var(--muted); font-size: 15px; }
+.card p { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+.ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+.ticks li { padding-left: 28px; position: relative; margin-bottom: 10px; color: var(--muted); }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: .52em; width: 11px; height: 6px;
+  border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+.ticks b { color: var(--text); font-weight: 600; }
+
+/* install */
+ol.install { padding-left: 22px; margin: 22px 0 0; max-width: 70ch; }
+ol.install li { margin-bottom: 14px; padding-left: 6px; }
+ol.install li::marker { color: var(--blue); font-weight: 700; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px;
+  padding: 14px 18px; color: var(--muted); font-size: 15px; max-width: 70ch; margin-top: 22px; }
+.note b { color: var(--text); }
+.req { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.req span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 14px; color: var(--muted); background: var(--panel); }
+
+/* what's new */
+#notes-body ul { padding-left: 20px; margin: 18px 0 0; max-width: 78ch; }
+#notes-body li { margin-bottom: 9px; color: var(--muted); }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--green); border: 1px solid rgba(63, 185, 80, .4);
+  border-radius: 999px; padding: 2px 12px; margin-left: 8px; vertical-align: middle; }
+
+/* faq */
+details { border-bottom: 1px solid var(--line); max-width: 78ch; }
+details:first-of-type { border-top: 1px solid var(--line); margin-top: 24px; }
+summary { cursor: pointer; padding: 16px 28px 16px 0; font-weight: 600; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 12px; color: var(--blue); font-size: 22px; font-weight: 400; }
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--muted); padding-right: 28px; }
+
+/* community + footer */
+.community { text-align: center; }
+.community .lead { margin: 0 auto 24px; }
+.community .cta { justify-content: center; }
+.btn.fb { background: var(--fb); border-color: var(--fb); color: #fff; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--dim); font-size: 13.5px; }
+footer p { max-width: 90ch; margin-bottom: 8px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .split { grid-template-columns: 1fr; }
+  .steps, .grid { grid-template-columns: 1fr; }
+  .nav .links a:not(.btn) { display: none; }
+  .nav .name { white-space: normal; min-width: 0; line-height: 1.2; font-size: 14.5px; }
+  .nav .name svg { flex: none; }
+  .nav .links { flex: none; }
+  section { padding: 52px 0; }
+  .hero { padding: 40px 0 52px; }
+  .tip, .hero .wrap > div:not(.tip), .hero .wrap > .shot { grid-column: 1; grid-row: auto; }
+  .tip { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 380px) { .nav .wrap { gap: 10px; } .nav .name { font-size: 13px; gap: 7px; } .nav .links .btn.small { padding: 6px 10px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l2.9 10.1L29 16l-10.1 2.9L16 29l-2.9-10.1L3 16l10.1-2.9z" fill="#58a6ff"/></svg>
+      Noob Auto Stacker
+    </a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#new">What's new</a>
+      <a href="#faq">FAQ</a>
+      <a href="#bug">Report a problem</a>
+      <a class="btn primary small" href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="tip">
+      <div class="tip-ico" aria-hidden="true">&#9749;</div>
+      <div class="tip-text">
+        <b>Free forever. No ads, no account, no catch.</b>
+        <span>Built by one Seestar owner on cloudy nights. If it saved you an evening of fiddling, a coffee keeps the updates coming.</span>
+      </div>
+      <a class="btn tipbtn" href="https://paypal.me/kthejoker20">&#9749; Buy me a coffee</a>
+    </div>
+    <div>
+      <div class="eyebrow">Free for Windows 11</div>
+      <h1>One click from your Seestar's raw files to a <em>finished picture</em>.</h1>
+      <p class="lead">Point the program at the folder your Seestar saved. It sorts the good frames from the bad, stacks them, stitches mosaics, processes the result and hands you a report where you can fine-tune and share it. No astrophotography know-how needed.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases/latest">Download for Windows</a>
+        <a class="btn" href="#install">How to install</a>
+      </div>
+      <div class="ver" id="ver">Latest version on GitHub &middot; a single zip, about 130 MB</div>
+    </div>
+    <figure class="shot">
+      <img src="img/m33.jpg" alt="The Triangulum Galaxy (M 33), stacked and processed by the Auto Stacker" width="1742" height="938">
+      <figcaption>Triangulum Galaxy (M 33): 60-second Seestar sub-frames, stacked by the program and tuned in its report.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Three steps, and the middle one is waiting.</p>
+    <div class="steps">
+      <div class="step"><h3>Get your files</h3><p>Copy the Seestar's folder to your PC, or use the built-in <b>Transfer from Seestar</b> button over Wi-Fi. Interrupted transfers pick up where they stopped.</p></div>
+      <div class="step"><h3>Press Start</h3><p>Every target in the folder is found, stacked and processed on its own. Clouded, trailed or blocked frames are left out automatically.</p></div>
+      <div class="step"><h3>Tune and share</h3><p>The report opens with your picture. Adjust it with live sliders, then save a JPG or an Astro Card ready for social media.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">Everything runs on your own PC. Your files are never uploaded anywhere.</p>
+    <div class="grid">
+      <div class="card"><h3>Deep-sky stacking</h3><p>Galaxies, nebulae and clusters from the Seestar's FITS sub-frames, with background clean-up, colour balance, denoise and stretch done for you.</p></div>
+      <div class="card"><h3>Mosaics</h3><p>Multi-panel mosaics are plate-solved and stitched into one seamless image, with the ragged borders cropped automatically.</p></div>
+      <div class="card"><h3>Moon, Sun and planets</h3><p>Videos are sorted by sharpness, the best frames stacked and sharpened. The Sun gets its own tools, including a sunspot map.</p></div>
+      <div class="card"><h3>Bad frames left out</h3><p>Clouds, satellite trails, drifting stars and frames partly blocked by a tree or roof are detected and kept out of the stack.</p></div>
+      <div class="card"><h3>Combine nights</h3><p>Sessions of the same target from different nights can be stacked together for a deeper image, and the report tells you how much more time a target needs.</p></div>
+      <div class="card"><h3>Reprocess in seconds</h3><p>Change an option and redo the processing of what you already stacked, without stacking again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap split">
+    <div>
+      <h2>A report you can play with</h2>
+      <p class="lead">Each run ends in an interactive report: your picture, what was captured, and the tools to make it yours.</p>
+      <ul class="ticks">
+        <li><b>Tuning Studio</b>: brightness, contrast, colour, sharpness and denoise sliders with a live preview, or one click on Auto Adjust.</li>
+        <li><b>Rotate, level and crop</b> the picture before you save it, or <b>Square Crop</b> to work on just part of it.</li>
+        <li><b>Astro Card</b>: a framed card with the object's name, distance and your capture details, sized for social media.</li>
+        <li><b>Collage</b>: every target of a session on one picture, each as you tuned it.</li>
+        <li><b>Catalog map</b>: labels for the objects in your frame.</li>
+        <li><b>Quality checks</b>: star sharpness across the frame, sky brightness that night, and what the clouds were doing.</li>
+        <li><b>Logbook</b> of every target you have processed.</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="img/report.png" alt="The report: target details, the processed image and the Tuning Studio sliders" width="1600" height="1000" loading="lazy">
+      <figcaption>The report after a run.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="collage">
+  <div class="wrap">
+    <h2>Your whole night on one picture</h2>
+    <p class="lead">Stacked several targets? The report's <b>Make Collage</b> button puts them all on one picture, each as you tuned it, with its name underneath and the Seestar that took it.</p>
+    <figure class="shot" style="margin-top: 26px;">
+      <img src="img/collage.jpg" alt="A collage of ten Seestar targets: nebulae, galaxies and the Moon" width="2000" height="1385" loading="lazy">
+      <figcaption>Ten targets from one Seestar S50, made with one click in the report.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">There is no installer. Unzip it and run it.</p>
+    <div class="req">
+      <span>Windows 11</span><span>Seestar S50 &middot; S30 &middot; S30 Pro &middot; S50 Pro</span><span>Siril 1.4.5 or newer (free)</span><span>StarNet++ (optional, free)</span>
+    </div>
+    <ol class="install">
+      <li><b>Install Siril</b> from <a href="https://siril.org/download/">siril.org</a>. It is the free astronomy program that does the stacking; the Auto Stacker drives it for you.</li>
+      <li><b>Download the Auto Stacker zip</b> from the <a href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases/latest">latest release</a> and unzip it anywhere, for example your Desktop.</li>
+      <li><b>Run the program</b> from the unzipped folder. The built-in <b>Setup Check</b> shows whether Siril and the optional extras were found.</li>
+      <li><b>Optional:</b> install <a href="https://www.starnetastro.com/download/">StarNet++</a> for star processing and star spikes, and let the program download Siril's star catalogue when it offers to (needed for mosaics).</li>
+    </ol>
+    <div class="note"><b>Windows may warn you the first time.</b> The program is not code-signed, so SmartScreen can show "Windows protected your PC". Choose <b>More info</b>, then <b>Run anyway</b>. Only download it from this GitHub page.</div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <h2>What's new <span class="tag" id="notes-tag" hidden></span></h2>
+    <div id="notes-body">
+      <p class="lead">See the <a href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases">release notes on GitHub</a> for the changes in each version.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. It is freeware: free to download and use, with no ads and no account. If it saves you time, there is a donate link below, but nothing is locked behind it.</p></details>
+    <details><summary>Do I need to know Siril?</summary><p>No. Siril has to be installed, but you never open it. The Auto Stacker writes the instructions and runs it in the background.</p></details>
+    <details><summary>Which files do I need from the Seestar?</summary><p>For deep-sky targets, the sub-frames: turn on "Save each frame" (sub-frames) in the Seestar app so the individual FITS files are kept. For the Moon, Sun and planets, the video the Seestar records.</p></details>
+    <details><summary>Does it work with an EQ mount or mosaic mode?</summary><p>Yes. Alt-az and EQ sessions are both handled, and the Seestar's mosaic (framing) captures are stitched automatically.</p></details>
+    <details><summary>How long does a run take?</summary><p>It depends on your PC and how many frames you took. A single target of a few hundred sub-frames is typically minutes; a large mosaic takes longer. Reprocessing an existing stack takes seconds.</p></details>
+    <details><summary>Does anything get uploaded?</summary><p>Your images stay on your PC. With an internet connection the program fetches a reference view of the same patch of sky from public astronomy services to help remove light pollution; only the sky position is sent.</p></details>
+    <details><summary>Something went wrong. Where do I get help?</summary><p>Warnings in the program can be clicked for an explanation of the cause and what to try. If that does not solve it, <a href="#bug">report the problem</a> from inside the program, or ask in the <a href="https://www.facebook.com/groups/224717763818417">Facebook group</a>.</p></details>
+    <details><summary>Is there a Mac or Linux version?</summary><p>Not at the moment. The program is built and tested for Windows 11.</p></details>
+  </div>
+</section>
+
+<section id="bug">
+  <div class="wrap">
+    <h2>Report a problem</h2>
+    <p class="lead">Bug reports are sent from inside the program, so the developer gets the log that shows what happened.</p>
+    <ol class="install">
+      <li>If you can, <b>run the target that has the problem again</b>, and let it get as far as it goes. The log is written while the program works.</li>
+      <li>In the program, click the blue <b>Submit a Bug</b> button.</li>
+      <li><b>Say what went wrong</b> in a sentence, and add your Facebook name or e-mail if you would like an answer. Both boxes are optional.</li>
+      <li>Click <b>Send Report</b>. You get a report number; mention it if you ask about the problem in the <a href="https://www.facebook.com/groups/224717763818417">Facebook group</a>.</li>
+    </ol>
+    <div class="note"><b>What is sent:</b> the program's debug log and your note, privately to the developer. Your Windows user name, your observing location and e-mail addresses are removed from the log first, and no images are sent. If sending is not possible, the program saves the log as a zip on your Desktop instead, which you can post in the Facebook group.</div>
+    <p class="lead" style="margin-top: 22px;">On version 1.5.0.1 or older there is no Submit a Bug button: use <b>Facebook Group &amp; Support</b>, then <b>Save Debug Log for Support&hellip;</b>, which saves the zip to your Desktop for you to post in the group. If the program will not start at all, describe what happens in the Facebook group.</p>
+  </div>
+</section>
+
+<section class="community">
+  <div class="wrap">
+    <h2>Join the noobs</h2>
+    <p class="lead">Share your pictures, ask questions and see what others are getting out of their Seestar.</p>
+    <div class="cta">
+      <a class="btn fb" href="https://www.facebook.com/groups/224717763818417">Facebook group</a>
+      <a class="btn" href="https://paypal.me/kthejoker20">Buy me a coffee</a>
+      <a class="btn" href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases">All releases</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Noob Auto Stacker is freeware by Kevin Kohlhagen. The licence and third-party notices are in the download's Licenses folder.</p>
+    <p>This is an independent project, not affiliated with, endorsed by or sponsored by ZWO or the Siril project. "Seestar" and "ZWO" are trademarks of their owner, used only to describe compatibility. Siril and StarNet++ are separate programs under their own licences and are not included.</p>
+  </div>
+</footer>
+
+<script>
+// Latest version and its release notes, straight from GitHub (the page works without it).
+(function () {
+  var api = 'https://api.github.com/repos/kthejoker20/Noob_Auto_Stacker/releases/latest';
+  fetch(api, {headers: {Accept: 'application/vnd.github+json'}}).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (rel) {
+    var tag = rel.tag_name || '';
+    var zip = (rel.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); })[0];
+    var ver = document.getElementById('ver');
+    if (tag && ver) {
+      var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}) : '';
+      ver.textContent = 'Version ' + tag.replace(/^v/, '') + (when ? ' · ' + when : '')
+        + (zip ? ' · a single zip, ' + Math.round(zip.size / 1048576) + ' MB' : '');
+    }
+    var lines = String(rel.body || '').split(/\r?\n/).map(function (l) { return l.replace(/^\s*[-*]\s+/, '').trim(); })
+      .filter(function (l) { return l; });
+    if (!lines.length) return;
+    var ul = document.createElement('ul');
+    lines.forEach(function (l) { var li = document.createElement('li'); li.textContent = l; ul.appendChild(li); });
+    var body = document.getElementById('notes-body');
+    body.textContent = '';
+    body.appendChild(ul);
+    var more = document.createElement('p');
+    more.style.marginTop = '18px';
+    more.innerHTML = '<a href="https://github.com/kthejoker20/Noob_Auto_Stacker/releases">Earlier versions</a>';
+    body.appendChild(more);
+    var t = document.getElementById('notes-tag');
+    if (tag && t) { t.textContent = tag; t.hidden = false; }
+  }).catch(function () { /* offline or rate-limited: the static text stays */ });
+})();
+</script>
+</body>
+</html>
