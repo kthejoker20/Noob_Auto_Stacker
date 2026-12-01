@@ -32,6 +32,6 @@ Ask in the [Facebook group](https://www.facebook.com/groups/224717763818417).
 
 ## About this repository
 
-This repository hosts the releases and the website. The program is freeware; its source code is not published. The licence and third-party notices are in the download's `Licenses` folder.
+This repository hosts the releases and the website. The program is freeware, provided as is without warranty of any kind: use it at your own risk. Its source code is not published. The licence and third-party notices are in the download's `Licenses` folder.
 
 This is an independent project, not affiliated with, endorsed by or sponsored by ZWO or the Siril project. "Seestar" and "ZWO" are trademarks of their owner, used only to describe compatibility. Siril and StarNet++ are separate programs under their own licences and are not included.
