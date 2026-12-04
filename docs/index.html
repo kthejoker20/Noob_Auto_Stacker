@@ -71,6 +71,11 @@ section { padding: 72px 0; border-top: 1px solid var(--line); }
 .nav .links a.btn.primary { color: #fff; }
 
 /* hero */
+/* one plain-talk line under the menu: who this is for */
+.simple { padding: 11px 0; border-top: 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.1)); background: rgba(255,255,255,.03);
+  text-align: center; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+.simple b { color: var(--text); }
+.simple em { font-style: normal; font-weight: 700; color: #3fb950; }
 .hero { padding: 28px 0 72px; border-top: 0;
   background: radial-gradient(900px 480px at 78% 20%, rgba(47, 129, 247, .16), transparent 70%); }
 .hero .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; }
@@ -191,6 +196,10 @@ footer a { color: var(--muted); }
 </header>
 
 <main id="top">
+
+<section class="simple" aria-label="Who this is for">
+  <div class="wrap"><b>Not a mathematician or a computer programmer?</b> <em>Good. You don't need to be.</em> Just something simple that works: press one button and your pictures come out finished.</div>
+</section>
 
 <section class="hero">
   <div class="wrap">
